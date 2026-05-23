@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>EVE Ballet Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#4A1C3D;
+    --primary-dark:#35142c;
+    --gold:#C9A96E;
+    --bg:#FDF8F5;
+    --white:#ffffff;
+    --text:#2d2d2d;
+    --light:#6b6b6b;
+    --border:#eee3dc;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+h1,h2,h3,h4{
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:0 24px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.nav-inner{
+    height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    text-decoration:none;
+    color:var(--primary);
+}
+
+.logo h2{
+    font-size:28px;
+    letter-spacing:3px;
+}
+
+.logo span{
+    font-size:10px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--light);
+}
+
+.nav-links{
+    display:flex;
+    gap:36px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+/* HERO */
+
+.hero{
+    padding-top:140px;
+    padding-bottom:100px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero-text small{
+    color:var(--gold);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:12px;
+    font-weight:600;
+}
+
+.hero-text h1{
+    font-size:68px;
+    line-height:1.1;
+    margin:22px 0;
+    color:var(--primary);
+}
+
+.hero-text p{
+    color:var(--light);
+    max-width:540px;
+    margin-bottom:34px;
+    font-size:15px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.hero-image{
+    position:relative;
+}
+
+.hero-image img{
+    height:720px;
+    object-fit:cover;
+    border-radius:26px;
+}
+
+/* BUTTONS */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px 32px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1.6px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-outline{
+    border:1.5px solid var(--primary);
+    color:var(--primary);
+}
+
+.btn-outline:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* SECTION */
+
+.section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title small{
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.section-title h2{
+    font-size:50px;
+    color:var(--primary);
+    margin-top:14px;
+}
+
+.section-title p{
+    max-width:720px;
+    margin:18px auto 0;
+    color:var(--light);
+}
+
+/* SERVICES */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.service-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(74,28,61,0.08);
+    transition:.4s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+}
+
+.service-card img{
+    height:280px;
+    object-fit:cover;
+}
+
+.service-content{
+    padding:30px;
+}
+
+.service-content h3{
+    color:var(--primary);
+    margin-bottom:12px;
+    font-size:28px;
+}
+
+.service-content p{
+    color:var(--light);
+    font-size:14px;
+}
+
+/* PRICING */
+
+.pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:28px;
+}
+
+.pricing-card{
+    background:white;
+    border-radius:24px;
+    padding:38px 32px;
+    box-shadow:0 12px 40px rgba(74,28,61,0.08);
+    transition:.4s;
+    border:1px solid rgba(201,169,110,0.15);
+}
+
+.pricing-card:hover{
+    transform:translateY(-10px);
+}
+
+.pricing-card h3{
+    color:var(--primary);
+    font-size:30px;
+    margin-bottom:22px;
+}
+
+.pricing-list{
+    list-style:none;
+    margin-bottom:30px;
+}
+
+.pricing-list li{
+    margin-bottom:16px;
+    color:var(--light);
+    font-size:14px;
+}
+
+.pricing-list strong{
+    color:var(--primary);
+}
+
+/* ADDITIONAL */
+
+.additional{
+    margin-top:100px;
+}
+
+.additional-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+}
+
+.additional-item{
+    background:white;
+    padding:24px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(74,28,61,0.05);
+}
+
+/* BOOKING NOTES */
+
+.notes{
+    margin-top:100px;
+    background:white;
+    border-radius:28px;
+    padding:50px;
+    box-shadow:0 12px 40px rgba(74,28,61,0.06);
+}
+
+.notes ul{
+    padding-left:18px;
+}
+
+.notes li{
+    margin-bottom:18px;
+    color:var(--light);
+}
+
+/* CONTACT */
+
+.contact-box{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:white;
+    padding:70px;
+    border-radius:30px;
+    text-align:center;
+}
+
+.contact-box h2{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    max-width:700px;
+    margin:auto;
+    opacity:.8;
+    margin-bottom:34px;
+}
+
+/* FOOTER */
+
+.footer{
+    padding:50px 0;
+    text-align:center;
+}
+
+.footer p{
+    color:var(--light);
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:980px){
+
+    .hero-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text{
+        text-align:center;
+    }
+
+    .hero-text p{
+        margin:auto auto 30px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-text h1{
+        font-size:52px;
+    }
+
+    .hero-image img{
+        height:500px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .section-title h2{
+        font-size:40px;
+    }
+
+    .contact-box{
+        padding:50px 30px;
+    }
+
+    .contact-box h2{
+        font-size:38px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#" class="logo">
+            <h2>EVE</h2>
+            <span>Ballet Academy</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Performances</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-text">
+
+            <small>Grace • Artistry • Luxury Entertainment</small>
+
+            <h1>
+                World-Class
+                Dance &
+                Performance
+                Experiences
+            </h1>
+
+            <p>
+                EVE Ballet Academy creates unforgettable luxury entertainment experiences through elegant ballet, contemporary movement, cultural storytelling, and premium event choreography.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#pricing" class="btn btn-primary">
+                    Explore Pricing
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Book Consultation
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?q=80&w=1200" alt="">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="container">
+
+        <div class="section-title">
+            <small>Performance Experiences</small>
+            <h2>Luxury Entertainment</h2>
+
+            <p>
+                Bespoke performances crafted for weddings, luxury celebrations,
+                stage productions, corporate events, and premium experiences.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?q=80&w=1000" alt="">
+                <div class="service-content">
+                    <h3>Ballet</h3>
+                    <p>
+                        Elegant classical ballet performances curated for luxury events and artistic productions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000" alt="">
+                <div class="service-content">
+                    <h3>Afro Dance</h3>
+                    <p>
+                        High-energy Afro-fusion entertainment bringing rhythm, elegance, and celebration together.
+                    </p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000" alt="">
+                <div class="service-content">
+                    <h3>Aerialists</h3>
+                    <p>
+                        Breathtaking aerial performances with professional rigging and luxury production coordination.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing">
+
+<div class="container">
+
+<div class="section-title">
+<small>Luxury Pricing</small>
+<h2>Performance Packages</h2>
+
+<p>
+Curated entertainment pricing designed for luxury weddings,
+corporate productions, destination celebrations, and elite events.
+</p>
+</div>
+
+<div class="pricing-grid">
+
+<div class="pricing-card">
+<h3>Ballet Performances</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦350,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦500,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦750,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+<div class="pricing-card">
+<h3>Afro Dance</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦300,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦450,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦650,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+<div class="pricing-card">
+<h3>Contemporary Dance</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦350,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦500,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦750,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+<div class="pricing-card">
+<h3>Cultural Performances</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦400,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦600,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦900,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+<div class="pricing-card">
+<h3>Fire Performers</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦500,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦750,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦1,200,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+<div class="pricing-card">
+<h3>Aerialists</h3>
+
+<ul class="pricing-list">
+<li><strong>Signature</strong> — Starting from ₦600,000 per performer</li>
+<li><strong>Elite</strong> — Starting from ₦900,000 per performer</li>
+<li><strong>Prestige</strong> — Starting from ₦1,500,000+ per performer</li>
+</ul>
+
+<a href="#" class="btn btn-outline">Request Booking</a>
+</div>
+
+</div>
+
+<!-- ADDITIONAL -->
+
+<div class="additional">
+
+<div class="section-title">
+<small>Additional Services</small>
+<h2>Creative Production</h2>
+</div>
+
+<div class="additional-grid">
+
+<div class="additional-item">Custom Costuming</div>
+<div class="additional-item">Destination Performances</div>
+<div class="additional-item">Luxury Productions</div>
+<div class="additional-item">Live Musician Collaborations</div>
+<div class="additional-item">Corporate Entertainment</div>
+<div class="additional-item">Creative Consulting</div>
+<div class="additional-item">Artistic Direction</div>
+<div class="additional-item">Stage Coordination</div>
+
+</div>
+
+</div>
+
+<!-- NOTES -->
+
+<div class="notes">
+
+<div class="section-title">
+<small>Important Information</small>
+<h2>Booking Notes</h2>
+</div>
+
+<ul>
+
+<li>
+All prices are starting rates and may vary depending on event scale,
+travel requirements, technical setup, performance duration,
+creative direction, and costume requirements.
+</li>
+
+<li>
+Luxury and destination productions attract premium pricing.
+</li>
+
+<li>
+A non-refundable booking deposit is required to secure dates.
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+<div class="container">
+
+<div class="contact-box">
+
+<h2>
+Let's Create Something Extraordinary
+</h2>
+
+<p>
+From luxury weddings to elite corporate productions,
+our team creates immersive performance experiences
+designed to captivate audiences and elevate events.
+</p>
+
+<a href="#" class="btn btn-primary">
+Book Consultation
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<p>
+© 2026 EVE Ballet Academy — Luxury Performance & Entertainment Experiences
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
